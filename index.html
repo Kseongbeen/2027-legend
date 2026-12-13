@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 레전드 1년의 시작</title>
+<meta name="claude:search" content="과장된 AI 슬롭 포스터 스타일로 꾸민 새해 첫날 남산에서 일출을 보고 사우나로 이어지는 하루 일정을 친구들과 공유하는 모바일 페이지. 요란한 인트로 애니메이션, 일출 카운트다운, 실시간 일정표, 길 안내, 소원 발사기가 있다. 밤하늘에서 새벽빛으로 넘어가는 색감의 해돋이 원정 승차권 스타일.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA: 새벽 남색 밤하늘이 터지면서 해가 튀어나오는 해돋이 원정 승차권 · COLOUR: 밤 #0b1030 / 여명 다홍 #ff4d2e / 해 노랑 #ffc23d · TYPE: Black Han Sans + IBM Plex Sans KR */
+:root{color-scheme:dark;--bg:#1a0838;--ink:#fff1e2;--card:#2a0f55;--line:#c08a1e;--red:#ff4d2e;--sun:#ffc23d;--nt:#0b1030;--mute:#d8c4f5;--soft:#4a1a7a;--gold:linear-gradient(180deg,#fff6b0 0%,#ffd23d 35%,#e08a00 60%,#fff0a0 75%,#b86a00 100%)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+h1,h2,.big{font-family:"Black Han Sans",sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+body{background:radial-gradient(circle at 20% 10%,#5a1a8a 0,transparent 40%),radial-gradient(circle at 90% 60%,#7a1d5a 0,transparent 40%),#1a0838 fixed}
+h2::before,h2::after{content:"⚡";-webkit-text-fill-color:#ff0}
+h2,.gt{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #6a2a00) drop-shadow(0 0 14px rgba(255,170,0,.55))}
+.card,.tip,.gauge{background:linear-gradient(160deg,#3a1270,#240b4d);border:3px solid #e8a91c!important;box-shadow:0 0 0 2px #5a1a00,0 0 22px rgba(255,180,40,.45),inset 0 0 20px rgba(255,120,220,.15)}
+.sticker{position:absolute;z-index:4;font:clamp(15px,4.4vw,20px)/1.1 "Black Han Sans";text-align:center;padding:8px 10px;border-radius:14px;background:linear-gradient(#ffd23d,#e06a00);color:#3a0a00;border:3px solid #fff0a0;box-shadow:0 0 0 3px #6a1a00,0 0 20px rgba(255,160,0,.8);transform:rotate(var(--r,-6deg));animation:stk 1.3s ease-in-out infinite alternate}
+.sticker.p{background:linear-gradient(#ff6ad5,#a01aff);color:#fff;border-color:#ffd0f5}
+.sticker.r{background:linear-gradient(#ff5a3a,#b0100a);color:#fff;border-color:#ffd0a0}
+@keyframes stk{to{transform:rotate(calc(var(--r,-6deg)*-1)) scale(1.06)}}
+.slopimg{display:block;width:100%;border-radius:20px;border:4px solid #ffd23d;box-shadow:0 0 0 3px #6a1a00,0 0 40px rgba(255,170,40,.7);image-rendering:auto}
+.spambar{position:sticky;top:0;z-index:20;background:#ff0;color:#d00;font:clamp(15px,4.4vw,19px)/1.2 "Black Han Sans";text-align:center;padding:6px 8px;border-bottom:3px solid #d00;animation:sb .5s steps(2) infinite}
+@keyframes sb{50%{background:#d00;color:#ff0}}
+.blink{animation:bl .6s steps(2) infinite}
+@keyframes bl{50%{opacity:.15}}
+.rb{background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#f0f,#f00);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rb 1.2s linear infinite}
+@keyframes rb{to{background-position:300% 0}}
+.ad{display:block;margin:14px 0;padding:12px;border:4px dashed #ff0;background:#d00;color:#fff;text-align:center;font:clamp(20px,6vw,28px)/1.2 "Black Han Sans";transform:rotate(-1.5deg);box-shadow:0 0 0 4px #000,0 0 30px #f00}
+.ad small{display:block;font:700 13px/1.4 "IBM Plex Sans KR";color:#ff0;margin-top:4px}
+.ad.g{background:#0a0;border-color:#fff;transform:rotate(1.5deg)}
+.ad.b{background:#00c;border-color:#ff0}
+.dol{color:#0f0;text-shadow:0 0 8px #0f0}
+.pop{position:fixed;z-index:60;left:50%;top:50%;width:min(88vw,340px);transform:translate(-50%,-50%) rotate(var(--r,-2deg));background:#fff;color:#000;border:4px solid #00c;box-shadow:8px 8px 0 #000;font-family:"IBM Plex Sans KR";animation:popin .35s cubic-bezier(.2,.9,.3,1.5)}
+@keyframes popin{from{transform:translate(-50%,-50%) scale(.2) rotate(30deg)}}
+.pop .ph{background:linear-gradient(#3a6cf0,#0a2ab0);color:#fff;font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center;padding:2px 2px 2px 8px}
+.pop .ph button{width:44px;height:36px;border:2px outset #ddd;background:#ccc;color:#000;font:700 18px sans-serif}
+.pop .pb{padding:14px;text-align:center}
+.pop .pb b{display:block;font:clamp(24px,7vw,32px)/1.1 "Black Han Sans";color:#d00;font-weight:400}
+.pop .pb p{margin:8px 0;font-size:14px}
+.pop .go2{min-height:48px;width:100%;border:0;background:#0a0;color:#fff;font:20px "Black Han Sans";box-shadow:0 4px 0 #050}
+.fine{font-size:11px;color:#c9b4ee;line-height:1.4}
+#coins{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}
+#coins i{position:absolute;top:-60px;font:700 22px/1 "Black Han Sans";font-style:normal;color:#ffd23d;text-shadow:0 0 10px #ff9a00;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+.burst{position:fixed;z-index:70;pointer-events:none;font:clamp(20px,6vw,30px) "Black Han Sans";color:#ffd23d;-webkit-text-stroke:1.5px #c00;white-space:nowrap;animation:bu .9s ease-out forwards}
+@keyframes bu{0%{transform:translate(-50%,-50%) scale(.3)}30%{transform:translate(-50%,-80%) scale(1.3) rotate(var(--r))}100%{opacity:0;transform:translate(calc(-50% + var(--x)),-220%) scale(.9) rotate(var(--r))}}
+.toast{position:fixed;left:10px;bottom:70px;z-index:40;max-width:78vw;background:#fff;color:#000;border:3px solid #d00;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700;box-shadow:4px 4px 0 #000;animation:ti .4s cubic-bezier(.2,.9,.3,1.4)}
+.toast b{color:#d00}
+@keyframes ti{from{transform:translateX(-120%)}}
+.botbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#d00;color:#ff0;text-align:center;font:clamp(15px,4.4vw,19px)/1.2 "Black Han Sans";padding:12px 8px;border-top:3px solid #ff0;animation:sb .6s steps(2) infinite reverse}
+body{padding-bottom:52px}
+h2{display:inline-block;animation:h2w 1.1s ease-in-out infinite alternate}
+@keyframes h2w{from{transform:rotate(-1.5deg) scale(1)}to{transform:rotate(1.5deg) scale(1.04)}}
+.card,.tip,.gauge,.sauna{position:relative}
+.card::after,.sauna::after{content:"";position:absolute;inset:-6px;border-radius:24px;padding:4px;background:conic-gradient(from var(--a,0deg),#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinb 2s linear infinite;pointer-events:none}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spinb{to{--a:360deg}}
+.tag{display:inline-block;margin-left:6px;font:12px/1 "Black Han Sans";padding:3px 6px;border-radius:6px;background:#f0f;color:#fff;transform:rotate(-6deg);animation:bl .7s steps(2) infinite;vertical-align:middle}
+.tag.y{background:#ff0;color:#d00}.tag.g{background:#0c0}
+.tl li.star{background:repeating-linear-gradient(45deg,#7a1000 0 12px,#a01a00 12px 24px)!important;border-radius:14px;padding-inline:10px;margin-inline:-10px;animation:quake .15s infinite;border:3px solid #ff0}
+.mid{overflow:hidden;white-space:nowrap;background:#0f0;color:#000;font:18px/2 "Black Han Sans";transform:rotate(-2deg);margin:18px 0;border-block:3px solid #000}
+.mid span{display:inline-block;padding-left:100%;animation:mq 7s linear infinite reverse}
+.tick{overflow:hidden;white-space:nowrap;background:#000;color:#ffd23d;font:700 13px/2 "IBM Plex Sans KR";border-block:2px solid #ffd23d}
+.tick span{display:inline-block;padding-left:100%;animation:mq 22s linear infinite}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#intro{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 75%,#1d2470,#0b1030 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff1e2;overflow:hidden;transition:opacity .6s}
+#intro.gone{opacity:0;pointer-events:none}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 1.4s infinite alternate}
+@keyframes tw{to{opacity:.15}}
+.horizon{position:absolute;left:0;right:0;bottom:0;height:26%;background:#05081e;z-index:3;clip-path:polygon(0 40%,18% 18%,32% 34%,50% 6%,66% 30%,82% 14%,100% 36%,100% 100%,0 100%)}
+.orb{position:absolute;left:50%;bottom:8%;width:150px;height:150px;margin-left:-75px;border-radius:50%;z-index:2;transform:translateY(160px);transition:transform 1.4s cubic-bezier(.2,.9,.3,1.2),background .3s,box-shadow .3s}
+.orb.sun{background:radial-gradient(circle,#fff6c9,#ffc23d 45%,#ff4d2e);box-shadow:0 0 120px 60px rgba(255,120,40,.6);transform:translateY(-160px) scale(1.5)}
+.rays{position:absolute;left:50%;top:50%;width:1600px;height:1600px;margin:-800px 0 0 -800px;background:repeating-conic-gradient(rgba(255,194,61,.33) 0 7deg,transparent 7deg 18deg);opacity:0;z-index:1}
+.boom .rays{animation:ray 3s ease-out forwards}
+@keyframes ray{0%{opacity:0;transform:scale(.1)}15%{opacity:1}100%{opacity:.85;transform:scale(1) rotate(80deg)}}
+.boom{animation:dawn 1.2s forwards}
+@keyframes dawn{to{background:radial-gradient(circle at 50% 70%,#ffd36b,#ff4d2e 45%,#5a1a55)}}
+.drum{font-family:"Black Han Sans";font-size:clamp(34px,11vw,64px);min-height:1.25em;text-align:center;position:relative;z-index:6;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;max-width:94vw;line-height:1;padding:0 8px}
+.drum span{display:inline-block;color:var(--c,#fff1e2);font-size:var(--s,1em);transform:rotate(var(--rt,0deg));animation:pop .22s ease-out}
+@keyframes pop{0%{transform:scale(2.4) rotate(-14deg);opacity:0}}
+.say{position:absolute;top:12%;left:0;right:0;text-align:center;font:clamp(22px,7vw,34px) "Black Han Sans";color:var(--sun);z-index:6;opacity:0;padding:0 16px}
+.say.on{animation:say 1s ease-out forwards}
+@keyframes say{0%{opacity:0;transform:scale(.4) rotate(-10deg)}30%{opacity:1;transform:scale(1.15) rotate(3deg)}100%{opacity:1;transform:none}}
+.quake{animation:quake .07s infinite}
+@keyframes quake{0%,100%{transform:none}25%{transform:translate(-10px,6px) rotate(-1deg)}50%{transform:translate(8px,-8px) rotate(1deg)}75%{transform:translate(-6px,-4px)}}
+.strobe{animation:strobe .11s infinite}
+@keyframes strobe{0%,100%{background:#0b1030}33%{background:#5a1640}66%{background:#7a3a00}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:7}
+.boom .flash{animation:fl .6s ease-out}
+@keyframes fl{0%{opacity:1}100%{opacity:0}}
+.cf{position:absolute;left:50%;top:55%;width:10px;height:16px;border-radius:2px;z-index:5;animation:cf 1.8s ease-out forwards}
+@keyframes cf{0%{transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+.ko{position:absolute;font:clamp(28px,9vw,54px) "Black Han Sans";color:#fff;z-index:6;-webkit-text-stroke:2px #ff4d2e;animation:ko 1.6s ease-out forwards;white-space:nowrap}
+@keyframes ko{0%{opacity:0;transform:scale(.2) rotate(var(--r))}20%{opacity:1;transform:scale(1.3) rotate(var(--r))}100%{opacity:0;transform:scale(1) translateY(-120px) rotate(var(--r))}}
+.fl{position:absolute;left:50%;top:50%;width:min(52vw,260px);margin:-26vw 0 0 -26vw;border-radius:16px;border:4px solid #ffd23d;z-index:6;box-shadow:0 0 40px #ff9a00;animation:flimg 2.2s cubic-bezier(.2,.9,.3,1.2) forwards}
+@keyframes flimg{0%{transform:translate(0,40vh) scale(.1) rotate(0)}40%{transform:translate(calc(var(--x)*.5),0) scale(1) rotate(var(--r))}100%{transform:translate(var(--x),-60vh) scale(.7) rotate(calc(var(--r)*4));opacity:.2}}
+#skip{position:absolute;right:12px;top:max(12px,env(safe-area-inset-top));z-index:9;min-height:44px;padding:0 16px;border:2px solid #fff;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font:700 15px "IBM Plex Sans KR"}
+#go{min-height:58px;padding:0 30px;border:0;border-radius:999px;background:var(--sun);color:var(--nt);font:24px "Black Han Sans";box-shadow:0 6px 0 #c48a08;z-index:6}
+#go:active{transform:translateY(4px);box-shadow:0 2px 0 #c48a08}
+.started #go{visibility:hidden}
+.started .drum{flex-wrap:nowrap;white-space:nowrap;overflow:visible}
+.hint{font-size:13px;color:#aeb3dc;z-index:6;margin:0}
+.started .hint,.started .idle{display:none}
+.idle{position:absolute;inset:0;z-index:4;pointer-events:none}
+.mq{position:absolute;left:0;right:0;white-space:nowrap;font:20px "Black Han Sans";color:#0b1030;background:var(--sun);padding:6px 0;overflow:hidden}
+.mq span{display:inline-block;padding-left:100%;animation:mq 9s linear infinite}
+.mq.b{background:var(--red);color:#fff;transform:rotate(-4deg);bottom:31%;animation:none}
+.mq.b span{animation-duration:6s;animation-direction:reverse}
+.mq.a{top:7%;transform:rotate(3deg)}
+@keyframes mq{to{transform:translateX(-100%)}}
+.bub{position:absolute;font:clamp(18px,5vw,26px) "Black Han Sans";color:#fff;background:#ff4d2e;border-radius:16px;padding:4px 12px;animation:bob 1.6s ease-in-out infinite alternate}
+.bub:nth-child(odd){background:#7ad3ff;color:#0b1030}
+@keyframes bob{from{transform:translateY(0) rotate(-8deg)}to{transform:translateY(-22px) rotate(8deg)}}
+.peek{position:absolute;left:50%;bottom:14%;width:120px;height:120px;margin-left:-60px;border-radius:50%;background:radial-gradient(circle,#fff6c9,#ffc23d 55%,#ff4d2e);z-index:2;animation:pk 2.2s ease-in-out infinite}
+.peek::before,.peek::after{content:"";position:absolute;top:44px;width:18px;height:4px;border-radius:2px;background:#0b1030}
+.peek::before{left:34px}.peek::after{right:34px}
+@keyframes pk{0%,100%{transform:translateY(70px)}45%,60%{transform:translateY(0)}}
+.zz{position:absolute;left:60%;bottom:30%;font:28px "Black Han Sans";color:#e9ecff;z-index:2;animation:zz 2.2s ease-out infinite}
+@keyframes zz{0%{opacity:0;transform:none}30%{opacity:1}100%{opacity:0;transform:translate(40px,-90px) scale(1.6)}}
+#intro:not(.started) .drum span{animation:wob .5s ease-in-out infinite alternate;animation-delay:calc(var(--i)*.07s)}
+@keyframes wob{0%{transform:translateY(0) rotate(-6deg) scale(1)}100%{transform:translateY(-12px) rotate(6deg) scale(1.15)}}
+#intro:not(.started) #go{animation:btn .9s ease-in-out infinite}
+@keyframes btn{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.12) rotate(3deg)}}
+#go.nag{animation:quake .07s infinite!important;background:#ff4d2e;color:#fff;box-shadow:0 6px 0 #a02a14}
+.alarm{position:absolute;top:18%;left:0;right:0;text-align:center;font:clamp(56px,20vw,110px)/1 "Black Han Sans";color:#ff4d2e;-webkit-text-stroke:3px #fff;z-index:5;animation:alm .4s steps(2) infinite}
+@keyframes alm{50%{color:#ffc23d}}
+</style>
+<div id="intro" role="dialog" aria-label="인트로">
+  <div class="stars" id="stars"></div>
+  <div class="rays"></div>
+  <div class="orb" id="orb"></div>
+  <div class="horizon"></div>
+  <div class="flash"></div>
+  <div class="say" id="say"></div>
+  <div class="idle" aria-hidden="true">
+    <div class="mq a"><span>기상 기상 기상 · 새벽 6시 15분 명동역 · 늦잠 자면 사우나 비용 독박 · 기상 기상 기상 · 2027 첫 해 강탈 작전 ·</span></div>
+    <div class="alarm" id="alarm">06:15</div>
+    <div class="peek"></div><div class="zz">Z</div>
+    <div class="bub" style="left:4%;top:76%">핫팩?</div>
+    <div class="bub" style="right:4%;top:74%">졸려</div>
+    <div class="bub" style="left:3%;top:86%">헤드랜턴!!</div>
+    <div class="bub" style="right:4%;top:86%">열탕 각</div>
+    <div class="mq b"><span>해가 아직 자는 중 · 니가 깨워야 함 · 해가 아직 자는 중 · 니가 깨워야 함 ·</span></div>
+  </div>
+  <div class="drum" id="drum"></div>
+  <button id="go">해 깨우기</button>
+  <button id="skip">스킵하고 바로 보기 ▶▶</button>
+  <p class="hint">소리 켜면 더 시끄러움 · 버튼 두 번 눌러야 함</p>
+</div>
+
+<style>
+.hero{background:repeating-conic-gradient(from 0deg at 50% 38%,rgba(255,210,60,.16) 0 6deg,transparent 6deg 14deg),linear-gradient(#1a0838 0%,#4a0f6e 40%,#c0186a 75%,#ff7a1a 92%,#ffc23d);color:#fff1e2;padding:22px 0 0;overflow:hidden;position:relative}
+.hero .wrap{position:relative}
+.hero h1{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #6a2a00) drop-shadow(0 0 18px rgba(255,140,0,.9));font-size:clamp(46px,14vw,84px)!important;text-align:center}
+.hero h1 small{display:block;font-size:.5em}
+.legend{position:relative;margin:18px auto 0;max-width:420px}
+.yang{text-align:center;margin:8px 0 0;font:clamp(30px,10vw,54px)/1 "Black Han Sans";color:#fff;-webkit-text-stroke:2px #d00;text-shadow:0 0 0 #d00,4px 4px 0 #d00,0 0 30px #ff2a00;animation:yg .8s ease-in-out infinite alternate}
+.yang span{color:#ff0;-webkit-text-stroke:2px #000}
+@keyframes yg{to{transform:scale(1.07) rotate(-2deg);text-shadow:4px 4px 0 #d00,0 0 50px #ffd000}}
+.legend .slopimg{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 3px #6a1a00,0 0 70px rgba(255,120,220,.9)}}
+.hero h1{font-size:clamp(40px,12vw,68px);letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.kicker{font-weight:700;font-size:14px;color:#ffd9a8;margin:0 0 8px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 6px}
+.cd div{background:rgba(11,16,48,.55);border:2px solid rgba(255,194,61,.5);border-radius:16px;padding:8px 4px;text-align:center}
+.cd b{display:block;font:clamp(30px,9vw,46px)/1 "Black Han Sans";color:var(--sun)}
+.cd span{font-size:13px}
+.cdl{font-size:14px;margin:0;color:#ffe1bf}
+.scene{display:block;width:100%;height:auto;margin-top:10px}
+.sunup{animation:sunup 6s ease-out forwards}
+@keyframes sunup{from{transform:translateY(60px)}to{transform:none}}
+.tk{background:#fff1e2;color:#16163a;border-radius:20px;padding:16px;margin-top:-6px;position:relative;box-shadow:0 10px 0 #b8331a}
+.tk::before,.tk::after{content:"";position:absolute;top:56%;width:24px;height:24px;border-radius:50%;background:var(--bg)}
+.tk::before{left:-12px}.tk::after{right:-12px}
+.tk small{font-weight:700;color:var(--red)}
+.stops{display:flex;align-items:center;gap:8px;margin:8px 0 6px;flex-wrap:wrap}
+.stops .big{font-size:clamp(22px,6.5vw,32px)}
+.stops i{flex:1 1 20px;height:4px;background:repeating-linear-gradient(90deg,var(--red) 0 8px,transparent 8px 14px)}
+.tm{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;border-top:2px dashed #e6bfa6;margin-top:10px;padding-top:10px;font-size:13px}
+.tm b{display:block;font-size:17px;white-space:nowrap}
+.now{background:var(--sun);color:var(--nt);border-radius:14px;padding:10px 14px;margin:16px 0 0;font-weight:700;display:flex;gap:10px;align-items:center}
+.now .dot{width:12px;height:12px;border-radius:50%;background:var(--red);flex:none;animation:p 1.2s infinite}
+@keyframes p{50%{transform:scale(1.6);opacity:.5}}
+</style>
+<div class="spambar">★☆ 무/료/제/공 ☆★ 2027 첫해 선/착/순 무제한 지급 <span class="dol">$$$</span></div>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker" style="text-align:center">03년생 양띠 원정대 · 2027 정미년 1월 1일 금요일</p>
+    <p style="text-align:center;margin:0 0 4px;font:clamp(18px,5vw,24px) 'Black Han Sans'" class="rb">[광고] 인생 역전 마지막 기회!!</p>
+    <h1><small>★ 2027 ★</small>레전드 1년의<br>시작</h1>
+    <p class="yang"><span>레전드</span> 양띠의 해</p>
+    <p style="text-align:center;font:clamp(20px,6vw,28px) 'Black Han Sans';margin:6px 0 0"><span class="dol">$$</span> <span class="blink" style="color:#ff0">새해 첫해 100% 무/료/수/령</span> <span class="dol">$$</span></p>
+    <div class="legend">
+      <img class="slopimg" src="img/namsan.jpg" alt="남산 위로 떠오르는 황금 해와 갑옷 입은 양, 선글라스 상어, 정장 원숭이가 있는 과장된 포스터">
+      <div class="sticker" style="left:-8px;top:-14px;--r:-10deg">무/료<br>제/공!!</div>
+      <div class="sticker p" style="right:-8px;top:-10px;--r:8deg">절대존엄<br>팔각광장</div>
+      <div class="sticker r" style="left:-6px;bottom:18%;--r:6deg">$$ 소원<br>수익 보장 $$</div>
+      <div class="sticker" style="right:-6px;bottom:10%;--r:-7deg">03년생<br>본띠해!!</div>
+    </div>
+    <div class="cd" aria-live="off">
+      <div><b id="cdD">-</b><span>일</span></div>
+      <div><b id="cdH">-</b><span>시간</span></div>
+      <div><b id="cdM">-</b><span>분</span></div>
+      <div><b id="cdS">-</b><span>초</span></div>
+    </div>
+    <p class="cdl" id="cdl" style="text-align:center">레전드 해 등장까지 (1월 1일 07:47 남산 팔각광장)</p>
+    <svg class="scene" viewBox="0 0 400 190" aria-hidden="true">
+      <defs><radialGradient id="g"><stop offset="0" stop-color="#fff6c9"/><stop offset=".5" stop-color="#ffc23d"/><stop offset="1" stop-color="#ff4d2e" stop-opacity="0"/></radialGradient></defs>
+      <g class="sunup"><circle cx="300" cy="120" r="80" fill="url(#g)" opacity=".7"/><circle cx="300" cy="120" r="34" fill="#ffd25e"/></g>
+      <path d="M0 150 Q50 120 100 138 T190 128 Q250 110 300 134 T400 126 V190 H0Z" fill="#3a1840"/>
+      <path d="M0 168 Q70 150 140 162 T280 158 T400 164" fill="none" stroke="#ffc23d" stroke-width="3" opacity=".7"/>
+      <path d="M40 190 L95 98 L120 110 L170 76 L215 112 L240 104 L290 190Z" fill="#1a0f2e"/>
+      <g transform="translate(140 34)">
+        <rect x="14" y="38" width="4" height="24" fill="#1a0f2e"/><rect x="42" y="38" width="4" height="24" fill="#1a0f2e"/>
+        <path d="M-6 40 Q30 28 66 40 L56 30 Q30 22 4 30Z" fill="#c4281c"/>
+        <path d="M6 30 Q30 12 54 30Z" fill="#e0452a"/>
+        <rect x="27" y="8" width="6" height="8" fill="#e0452a"/>
+      </g>
+      <text x="150" y="128" font-family="Black Han Sans" font-size="11" fill="#ffd9a8">팔각정</text>
+      <g fill="#fff" opacity=".8"><circle cx="40" cy="20" r="1.4"/><circle cx="90" cy="44" r="1"/><circle cx="210" cy="16" r="1.2"/><circle cx="360" cy="30" r="1"/><circle cx="20" cy="70" r="1"/></g>
+    </svg>
+    <div class="tk" role="img" aria-label="명동역에서 남산 팔각광장 거쳐 스파렉스 찜질방까지 가는 승차권 모양 요약">
+      <small>해돋이 원정 승차권 · 편도 · 환불 불가 · 늦잠 불가</small>
+      <div class="stops"><span class="big">명동역</span><i></i><span class="big">남산</span><i></i><span class="big">스파렉스</span></div>
+      <div class="tm">
+        <div>집결<b>06:15</b>명동역 3번 출구</div>
+        <div>일출<b>07:47</b>팔각광장</div>
+        <div>입탕<b>09:10쯤</b>스파렉스</div>
+      </div>
+    </div>
+    <div class="now"><span class="dot"></span><span id="nowtxt">일정 불러오는 중</span></div>
+    <div style="height:18px"></div>
+  </div>
+</header>
+<div class="tick" aria-hidden="true"><span>$$$ 무/료/제/공 $$$ // 03년생 양띠 본띠해 // 메에에 // 2027 // LEGEND // ★당첨★ // 첫 해 // 남산 팔각광장 // 해 뜨는 속도 1000% // 열탕 // 냉탕 // 바나나우유 // INEVITABLE // 정미년 // 레전드 // 늦잠 금지 // 전투력 9999억 // 2027 // LEGEND //</span></div>
+
+<style>
+section.band{padding:26px 0}
+h2{font-size:clamp(28px,8vw,36px);margin-bottom:8px}
+.lead{margin:0 0 6px;color:var(--mute);font-size:15px}
+ol.tl{list-style:none;margin:8px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tl .t{font:21px "Black Han Sans";color:var(--red);white-space:nowrap}
+.tl h3{margin:0;font-size:17px}
+.tl p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.tl li.cur{background:var(--soft);border-radius:14px;padding-inline:10px;margin-inline:-10px;border-color:transparent}
+.tl li.done{opacity:.45}
+.tl li.star .t{color:var(--nt);background:var(--sun);border-radius:10px;padding:0 6px;align-self:start;justify-self:start}
+.small{font-size:13px;color:var(--mute);margin:8px 0 0}
+</style>
+<main class="wrap">
+<style>
+.wall{position:relative;padding:26px 0 30px;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,210,60,.18) 0 5deg,transparent 5deg 12deg),radial-gradient(circle,#7a1d8a,#1a0838 70%);overflow:hidden}
+.wall h2{display:block;text-align:center;font-size:clamp(30px,9vw,48px)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.grid figure{margin:0;position:relative;transform:rotate(var(--r));animation:gw 2.2s ease-in-out infinite alternate;animation-delay:var(--d)}
+.grid figure.big{grid-column:span 2}
+@keyframes gw{to{transform:rotate(calc(var(--r)*-1)) scale(1.03)}}
+.grid img{display:block;width:100%;border-radius:16px;border:4px solid #ffd23d;box-shadow:0 0 0 3px #6a1a00,0 0 30px rgba(255,120,220,.7)}
+.grid .sticker{font-size:clamp(12px,3.6vw,17px)}
+.seal{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.seal span{font:clamp(13px,3.8vw,17px)/1.1 "Black Han Sans";padding:8px 12px;border-radius:999px;background:linear-gradient(#fff6b0,#e08a00);color:#3a0a00;border:2px solid #fff;box-shadow:0 0 12px #ffb000;animation:bl 1s steps(2) infinite;animation-delay:var(--d)}
+.seal span:nth-child(3n){background:linear-gradient(#ff6ad5,#a01aff);color:#fff}
+.seal span:nth-child(4n){background:linear-gradient(#5affb0,#00a060);color:#003}
+</style>
+<style>
+.ddi{background:repeating-linear-gradient(-45deg,#b00 0 22px,#d40 22px 44px);padding:26px 0;text-align:center;color:#fff;border-block:4px solid #ff0}
+.ddi h2{font-size:clamp(32px,10vw,56px);display:block}
+.ddi .big{font-size:clamp(64px,24vw,130px);color:#ff0;-webkit-text-stroke:3px #000;text-shadow:6px 6px 0 #000;animation:quake .2s infinite;margin:6px 0}
+.dg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.dg div{background:#000;border:3px solid #ff0;border-radius:14px;padding:10px 6px}
+.dg b{display:block;font:clamp(22px,7vw,34px) "Black Han Sans";color:#ffd23d}
+.dg span{font-size:13px}
+.ddi p{margin:10px 0 0;font-weight:700}
+.slog{margin-top:16px;display:grid;gap:6px}
+.slog p{margin:0;font-family:"Black Han Sans";line-height:1.05}
+.s1{font-size:clamp(24px,7vw,34px);color:#fff;transform:rotate(-3deg)}
+.s2{font-size:clamp(38px,12vw,64px);background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(4px 4px 0 #000);animation:yg .6s ease-in-out infinite alternate}
+.s3{font-size:clamp(26px,8vw,40px);color:#0f0;text-shadow:0 0 12px #0f0,3px 3px 0 #000}
+.s4{font-size:clamp(46px,15vw,84px);color:#000;-webkit-text-stroke:2px #ff0;background:#ff0;display:inline-block;justify-self:center;padding:2px 14px;transform:rotate(2deg);animation:quake .12s infinite;box-shadow:6px 6px 0 #000}
+.s5{font-size:clamp(20px,6vw,28px);color:#fff}
+.s6{font-size:clamp(18px,5.4vw,24px);color:#ff0;letter-spacing:.02em;transform:rotate(-2deg)}
+</style>
+<section class="ddi" aria-label="양띠의 해">
+  <div class="wrap">
+    <p style="margin:0;font:clamp(16px,4.6vw,22px) 'Black Han Sans'" class="blink">[속보] 03년생 전원 주인공 확정</p>
+    <h2>레전드 양띠의 해</h2>
+    <div class="big">羊</div>
+    <div class="dg">
+      <div><b>2003</b><span>계미년 양띠 출생</span></div>
+      <div><b>2027</b><span>정미년 붉은 양의 해</span></div>
+      <div><b>24년</b><span>만에 돌아온 본띠해</span></div>
+    </div>
+    <div class="slog">
+      <p class="s1">12년에 단 한 번!!</p>
+      <p class="s2">레전드 양띠의 해</p>
+      <p class="s3 blink">★ 2027 역대급 풍년 ★</p>
+      <p class="s4">그들이 온다</p>
+      <p class="s5">03년생 양띠 <span class="dol">$$</span> 강림 임박 <span class="dol">$$</span></p>
+      <p class="s6">2027 = 양 = 우리 = 레전드</p>
+    </div>
+    <p class="rb" style="font:clamp(20px,6vw,28px) 'Black Han Sans';margin-top:12px">메에에에에에ㅔ에에!!!</p>
+  </div>
+</section>
+<section class="wall" aria-label="2027 레전드 포스터 모음">
+  <div class="wrap">
+    <h2>★ 2027 레전드 갤러리 ★</h2>
+    <p class="lead" style="text-align:center"><span class="rb">[공식] 수도권 새벽 원정대 · 남산 해 강탈 프로젝트</span></p>
+    <div class="grid">
+      <figure class="big" style="--r:-1.5deg;--d:0s"><img src="img/free.jpg" alt="황금 상자에서 해가 튀어나오고 돈을 뿌리는 양과 확성기 든 악어 포스터"><div class="sticker r" style="left:-6px;top:-10px;--r:-9deg">미친 꿀해<br>무한 지급</div><div class="sticker" style="right:-6px;bottom:12%;--r:7deg">100%<br>PURE 해</div></figure>
+      <figure style="--r:3deg;--d:-.6s"><img src="img/squad.jpg" alt="새벽 산길을 오르는 동물 원정대"><div class="sticker p" style="left:-6px;top:-10px;--r:-8deg">새벽의<br>혈맹</div></figure>
+      <figure style="--r:-3deg;--d:-1.1s"><img src="img/sauna.jpg" alt="황금 열탕의 근육 양"><div class="sticker" style="right:-6px;top:-10px;--r:9deg">열탕<br>무회전킥</div></figure>
+      <figure style="--r:2deg;--d:-.3s"><img src="img/legend.jpg" alt="황금 해와 갑옷 양 포스터"><div class="sticker r" style="left:-4px;bottom:10%;--r:6deg">축!<br>기상!</div></figure>
+      <figure style="--r:-2deg;--d:-1.5s"><img src="img/jjim.jpg" alt="찜질방의 근육 양"><div class="sticker p" style="right:-4px;top:-10px;--r:-7deg">중구의<br>자랑</div></figure>
+    </div>
+    <div class="seal"><span style="--d:0.00s">VIP 2027기 대모집</span><span style="--d:-0.13s">해 뜨는 속도 1000%</span><span style="--d:-0.26s">전투력 9999억</span><span style="--d:-0.39s">INEVITABLE</span><span style="--d:-0.52s">우정의 대서사시</span><span style="--d:-0.65s">절대존엄 팔각정</span><span style="--d:-0.78s">954계단의 기적</span><span style="--d:-0.91s">입장료 0원의 신화</span><span style="--d:-1.04s">1+1 냉탕</span><span style="--d:-1.17s">새벽 6시의 전설</span><span style="--d:-1.30s">ULTIMATE 해동</span><span style="--d:-1.43s">레전드 확정</span></div>
+  </div>
+</section>
+<a class="ad" href="#plan">☞ 지금 클릭시 소원 2배 적립 ☜<small>※ 클릭 안 해도 적립됨 · 해는 원래 공짜</small></a>
+<section class="band" id="plan">
+  <h2>새벽 작전 타임라인 <span class="dol">$$</span></h2>
+  <p class="lead">해 뜨기 30분 전부터 하늘이 붉어지기 시작해요. 팔각광장에 6시 45분까지 도착해서 명당 먹으면 성공.</p>
+  <ol class="tl" id="tl"></ol>
+  <p class="small">명동역에서 북측숲길로 정상까지 약 25분, 북측순환로로 국립극장까지 약 35~40분 기준으로 잡은 계획이에요.</p>
+</section>
+
+<style>
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
+.card h3{margin:0 0 4px;font-size:19px}
+.card p{margin:4px 0}
+.card a{color:var(--red);font-weight:700}
+.steps{list-style:none;margin:10px 0 0;padding:0;counter-reset:s}
+.steps li{position:relative;padding:0 0 14px 40px;border-left:3px dashed var(--line);margin-left:14px}
+.steps li:last-child{border-color:transparent;padding-bottom:0}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:-17px;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:16px/30px "Black Han Sans";text-align:center}
+.steps b{display:block}
+.steps span{color:var(--mute);font-size:15px}
+.pill{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--red);color:#fff;margin-bottom:6px}
+.pill.alt{background:var(--sun);color:var(--nt)}
+</style>
+<a class="ad g" href="#route">♨ 남산 무/료/입/산 ♨ 등산비 0원 실화?<small>입장료 없음 · 회원가입 없음 · 늦잠자면 손해</small></a>
+<div class="mid" aria-hidden="true"><span>$$$ 남산 실시간 해 시세 폭등 $$$ ↑↑↑ 지금 사면 늦음 ↑↑↑ 일출 떡상 확정 $$$ $$$ 남산 실시간 해 시세 폭등 $$$ ↑↑↑ 지금 사면 늦음 ↑↑↑ 일출 떡상 확정 $$$</span></div>
+<section class="band" id="route">
+  <h2>깜깜한 산길 공략법</h2>
+  <div class="legend" style="margin:12px auto 16px"><img class="slopimg" src="img/squad.jpg" alt="헤드랜턴을 켜고 새벽 산길을 오르는 동물 원정대 포스터"><div class="sticker p" style="right:-6px;top:-12px;--r:8deg">새벽 6시 15분<br>집결!!</div><div class="sticker" style="left:-6px;bottom:12%;--r:-8deg">헤드랜턴<br>필수</div></div>
+  <p class="lead">새해 첫날 팔각정 앞은 해 뜨기 몇 시간 전부터 사람이 모이고, 순환버스는 만원이라 못 탈 수도 있어요. 그래서 버스 말고 계단으로 직행. 명동에서 북측숲길 타면 정상까지 걸어서 약 25분.</p>
+  <div class="card">
+    <span class="pill">오르는 길</span>
+    <h3>명동역 → 북측숲길 → 팔각광장</h3>
+    <ol class="steps">
+      <li><b>4호선 명동역 3번 출구</b><span>06:15 집결. 케이블카 방향 언덕길로 출발</span></li>
+      <li><b>남산 북측순환로 합류</b><span>케이블카 지나서 둘레길로</span></li>
+      <li><b>북측숲길 데크 계단 954칸</b><span>정상 직행 계단. 허벅지 터지는 구간이라 패딩 지퍼 미리 열기</span></li>
+      <li><b>팔각광장 도착, 동쪽 명당 확보</b><span>06:45쯤 도착. 해는 동쪽(남산타워 오른편, 장충동·동대문 방향)에서 뜸</span></li>
+    </ol>
+  </div>
+  <div class="card">
+    <span class="pill alt">내려오는 길</span>
+    <h3>팔각광장 → 국립극장 → 스파렉스</h3>
+    <ol class="steps">
+      <li><b>08:05 하산 · 북측순환로 따라 국립극장 방향</b><span>계단 말고 완만한 차 없는 둘레길. 국립극장 입구까지 약 35~40분</span></li>
+      <li><b>국립극장 → 장충단로 따라 동대문 방향</b><span>장충단공원 지나 쭉 직진, 걸어서 20분 안팎</span></li>
+      <li><b>굿모닝시티 쇼핑몰 지하 3~4층 입성</b><span>동대문역사문화공원역 13번 출구 바로 앞 건물</span></li>
+    </ol>
+    <p><a href="https://map.naver.com/p/search/스파렉스%20굿모닝시티점">네이버 지도로 스파렉스 열기</a></p>
+  </div>
+  </div>
+</section>
+
+<style>
+.sauna{background:var(--nt);color:#fff1e2;border-radius:22px;padding:18px;margin-top:12px}
+.sauna .big{font-size:clamp(28px,8vw,38px);color:var(--sun)}
+.sauna dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:12px 0 0}
+.sauna dt{color:#aeb3dc;font-size:14px}
+.sauna dd{margin:0;font-weight:700}
+.sauna a{color:var(--sun)}
+.sg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.sg div{background:#1d2466;border-radius:14px;padding:10px 12px}
+.sg span,.fee span{display:block;font-size:13px;color:#aeb3dc}
+.sg b{display:block;font-size:17px;line-height:1.3;margin:2px 0}
+.sg i{font-style:normal;font-size:13px;color:#d9dcf5}
+@media(max-width:440px){.sg{grid-template-columns:minmax(0,1fr)}}
+.cp{min-height:36px;margin-top:4px;border:0;border-radius:999px;background:var(--sun);color:var(--nt);font-weight:700;padding:0 14px}
+.fee{margin-top:10px;border:2px dashed var(--sun);border-radius:14px;padding:10px 12px}
+.fee b{font:22px "Black Han Sans";color:var(--sun);font-weight:400}
+.fee p{margin:4px 0 0;font-size:14px}
+.qh{font:24px "Black Han Sans";font-weight:400;margin:22px 0 4px}
+.warn{background:#ff4d2e;color:#fff;border-radius:14px;padding:10px 12px;margin-top:12px;font-weight:700;font-size:15px}
+.gauge{margin-top:16px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}
+.gauge input{width:100%;height:44px;accent-color:var(--red)}
+.gbar{height:18px;border-radius:9px;background:linear-gradient(90deg,#5aa9ff,#b6dcff 30%,#ffc23d 70%,#ff4d2e)}
+.gst{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);margin-top:4px}
+#gtxt{font:clamp(24px,7vw,32px) "Black Han Sans";margin:10px 0 0;min-height:1.1em}
+#gsub{margin:4px 0 0;color:var(--mute)}
+</style>
+<a class="ad b" href="#sauna"><img src="img/free.jpg" alt="" style="display:block;width:70%;margin:0 auto 8px;border:3px solid #ff0;border-radius:10px"><span class="blink">[긴급]</span> 열탕 VIP 체험단 모집 <span class="dol">$$</span><small>24시간 · 연중무휴 · 찜질복 포함 14,000원(진짜임)</small></a>
+<div class="mid" aria-hidden="true"><span>♨♨♨ 열탕 대방출 ♨♨♨ 냉탕 1+1 ♨♨♨ 바나나우유 원샷 무한 ♨♨♨ ♨♨♨ 열탕 대방출 ♨♨♨ 냉탕 1+1 ♨♨♨ 바나나우유 원샷 무한 ♨♨♨</span></div>
+<section class="band" id="sauna">
+  <h2>언 몸 해동 구역</h2>
+  <div class="legend" style="margin:12px auto 16px"><img class="slopimg" src="img/jjim.jpg" alt="한옥 찜질방에서 양머리 수건 쓰고 앉은 근육 양과 누워 있는 선글라스 상어 포스터"><div class="sticker r" style="left:-8px;top:-12px;--r:-8deg">미친 열탕<br>입수</div><div class="sticker" style="right:-6px;bottom:14%;--r:7deg">해동률<br>1000%</div></div>
+  <div class="sauna">
+    <div class="big">스파렉스 굿모닝시티점</div>
+    <p style="margin:4px 0 0">DDP 맞은편 쇼핑몰 지하에 숨은 한옥 인테리어 찜질방. 24시간 안 닫아서 새해 아침에도 무조건 열려 있음.</p>
+    <div class="sg">
+      <div><span>위치</span><b>굿모닝시티 지하 3~4층</b><i>중구 장충단로 247</i></div>
+      <div><span>역에서</span><b>동대문역사문화공원역 1분</b><i>2·4·5호선 13번 출구</i></div>
+      <div><span>운영</span><b>24시간 · 연중무휴</b><i>1월 1일도 영업</i></div>
+      <div><span>시설</span><b>원기회복탕 · 재래식 한증막</b><i>한옥 느낌 인테리어</i></div>
+      <div><span>먹을 거</span><b>24시간 푸드코트</b><i>찜질하고 바로 해장 가능</i></div>
+      <div><span>추가 옵션</span><b>세신 · 마사지</b><i>새해 첫 때 밀기 가능</i></div>
+    </div>
+    <div class="fee">
+      <span>요금 (찜질복 포함)</span>
+      <b>주간 대인 14,000원</b>
+      <p>야간은 16,000원. 아침 9시쯤 들어가니까 주간 요금. 짐 맡기고 나갔다 와서 쉬는 서비스도 있음.</p>
+    </div>
+  </div>
+  <div class="gauge">
+    <h3 style="margin:0;font-size:18px">인간 해동 게이지</h3>
+    <p class="small" style="margin:2px 0 8px">드래그해서 오늘의 몸 상태 확인</p>
+    <div class="gbar"></div>
+    <label for="gs" class="small" style="display:block">팔각광장 ← → 열탕</label>
+    <input id="gs" type="range" min="0" max="5" value="0">
+    <div class="gst"><span>꽁꽁</span><span>흐물흐물</span></div>
+    <p id="gtxt"></p><p id="gsub"></p>
+  </div>
+</section>
+
+<style>
+.wish{background:linear-gradient(#0b1030,#3a1c66 60%,#ff4d2e);color:#fff1e2;border-radius:22px;padding:18px;position:relative;overflow:hidden;min-height:360px}
+.wsun{position:absolute;left:50%;top:26px;width:90px;height:90px;margin-left:-45px;border-radius:50%;background:radial-gradient(circle,#fff6c9,#ffc23d 55%,#ff4d2e);box-shadow:0 0 60px 20px rgba(255,170,60,.5);transition:transform .4s cubic-bezier(.2,.9,.3,1.4)}
+.wform{position:relative;margin-top:150px;display:flex;flex-direction:column;gap:10px}
+.wform input{font:16px "IBM Plex Sans KR";min-height:48px;border-radius:14px;border:2px solid var(--sun);background:rgba(11,16,48,.7);color:#fff1e2;padding:0 14px}
+.wform input::placeholder{color:#aeb3dc}
+.wform button{min-height:52px;border:0;border-radius:999px;background:var(--sun);color:var(--nt);font:21px "Black Han Sans";box-shadow:0 5px 0 #c48a08}
+.wform button:active{transform:translateY(3px);box-shadow:0 2px 0 #c48a08}
+.fly{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);background:#fff1e2;color:#16163a;font-weight:700;border-radius:12px;padding:6px 12px;max-width:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:fly 1.3s cubic-bezier(.5,0,.8,.4) forwards;z-index:2}
+@keyframes fly{70%{opacity:1}100%{bottom:280px;opacity:0;transform:translateX(-50%) scale(.2) rotate(540deg)}}
+#wc{text-align:center;margin:12px 0 0;font-weight:700}
+</style>
+<a class="ad" href="#wish">★당첨★ 소원 발사 무제한 이용권<small>단, 실제 이루어짐은 본인 노력 필요</small></a>
+<section class="band" id="wish">
+  <h2>소원 발사기</h2>
+  <p class="lead">해 뜨는 순간 다같이 여기서 쏘기. 많이 쏠수록 해가 커짐.</p>
+  <div class="wish">
+    <div class="wsun" id="wsun"></div>
+    <form class="wform" id="wf">
+      <label for="wi" class="small" style="color:#ffe1bf">2027년 소원</label>
+      <input id="wi" maxlength="40" placeholder="예: 올해는 늦잠 안 자기" autocomplete="off">
+      <button type="submit">해한테 발사</button>
+    </form>
+    <p id="wc">아직 발사된 소원 0개</p>
+  </div>
+</section>
+
+<style>
+.tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.tip{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px}
+.tip b{display:block;font:20px "Black Han Sans";color:var(--red);font-weight:400}
+.tip span{font-size:15px}
+@media(max-width:440px){.tips{grid-template-columns:minmax(0,1fr)}}
+.replay{margin-top:18px;min-height:48px;border-radius:999px;border:2px solid var(--red);background:none;color:var(--ink);padding:0 20px;font-weight:700}
+footer{padding:24px 0 44px;font-size:13px;color:var(--mute)}
+</style>
+<style>.aw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.aw div{aspect-ratio:1;animation:awspin 3s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.37s);border-radius:50%;background:radial-gradient(circle,#3a1270 55%,transparent 56%),conic-gradient(#fff0a0,#e08a00,#fff0a0,#b86a00,#fff0a0);display:flex;align-items:center;justify-content:center;text-align:center;font:12px/1.1 "Black Han Sans";color:#ffd23d;padding:10%;box-shadow:0 0 16px rgba(255,170,0,.6);font-size:clamp(10px,2.9vw,14px)!important}
+@keyframes awspin{from{transform:rotate(-8deg) scale(.96)}to{transform:rotate(8deg) scale(1.04)}}
+.aw div:nth-child(4n+2){filter:hue-rotate(260deg)}.aw div:nth-child(4n+3){filter:hue-rotate(140deg) saturate(1.4)}</style>
+<section class="band"><h2 style="text-align:center">2027 레전드 어워즈</h2><p class="lead" style="text-align:center">원정대 전원 후보 · 시상은 열탕 안에서</p><div class="aw" id="aw"></div><div style="text-align:center"><button class="replay" id="replay">해 다시 띄우기</button></div></section>
+<div id="coins" aria-hidden="true"></div>
+<div class="botbar">$$ 03년생 양띠 집합 $$ 06:15 명동역 3번 출구 $$ · 지금 바로 출/동 $$</div>
+<footer><p class="fine">※ 본 광고는 늦잠 방지 목적으로 제작되었으며 해는 실제로 무료입니다. 소원 수익은 보장되지 않을 수 있으며 열탕 체류로 인한 노곤함에 대해 책임지지 않습니다. 원정대는 언제든 이불 속으로 철회할 수 없습니다.</p>일출 시각은 한국천문연구원 자료 기준 서울 07:47. 스파렉스 요금·시설은 2026년 11월 공개 안내 기준. 2026년 12월 13일에 정리.</footer>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+try{history.scrollRestoration="manual"}catch(e){}
+const top0=()=>{if(!location.hash)window.scrollTo(0,0)};top0();addEventListener("load",top0);addEventListener("pageshow",top0);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const I=$("intro"),drum=$("drum"),orb=$("orb");
+/* stars */
+$("stars").innerHTML=Array.from({length:60},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*70}%;animation-delay:${Math.random()*1.4}s;opacity:${.3+Math.random()*.7}"></i>`).join("");
+
+const idleTxt="남산에서|뭔가 뜬다";
+function idle(){drum.innerHTML=[...idleTxt].map((c,i)=>c==="|"?'<i style="flex-basis:100%"></i>':`<span style="--i:${i};--c:${cols0[i%6]}">${c===" "?"&nbsp;":c}</span>`).join("")}
+const cols0=["#ffc23d","#ff4d2e","#7ad3ff","#ff8fd1","#b6ff6b","#fff1e2"];
+idle();
+let ai=0;const at0=["06:15","기상!!","06:15","일어나","해 뜬다"];
+setInterval(()=>{const a=$("alarm");if(a)a.textContent=at0[ai++%at0.length]},700);
+/* ---------- audio ---------- */
+let ac=null;let muteAll=false;
+const T=()=>ac?ac.currentTime:0;
+function hit(t,v,f){if(!ac||muteAll)return;try{const n=ac.sampleRate*.06,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/n*5);const s=ac.createBufferSource(),g=ac.createGain(),fl=ac.createBiquadFilter();fl.type="lowpass";fl.frequency.value=f||900;s.buffer=b;g.gain.value=v;s.connect(fl).connect(g).connect(ac.destination);s.start(t)}catch(e){}}
+function tone(t,type,f1,f2,dur,vol){if(!ac||muteAll)return;try{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur+.05);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.1)}catch(e){}}
+function boom(t){tone(t,"sine",150,38,.9,1);hit(t,1,3000)}
+function crow(t){[0,.25,.45].forEach((d,i)=>tone(t+d,"sawtooth",i==2?700:500,i==2?1100:800,i==2?.6:.18,.12))}
+function crash(t){if(!ac||muteAll)return;try{const n=ac.sampleRate*1.6,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/n*4);const s=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();f.type="highpass";f.frequency.value=3000;s.buffer=b;g.gain.value=.6;s.connect(f).connect(g).connect(ac.destination);s.start(t)}catch(e){}}
+
+/* ---------- intro ---------- */
+const cols=["#ffc23d","#ff4d2e","#7ad3ff","#ff8fd1","#b6ff6b","#fff1e2"];
+function roll(n,start,minStep,big,word){let delay=0,step=start;const t0=T();
+  for(let i=0;i<n;i++){const d=delay,k=i;
+    setTimeout(()=>{const s=big?Math.min(1+k*.03,1.4):Math.min(.7+k*.05,1.1);drum.insertAdjacentHTML("beforeend",`<span style="--c:${cols[k%6]};--s:${s}em;--rt:${(Math.random()-.5)*40}deg">${word}</span>`);if(drum.children.length>6)drum.firstElementChild.remove()},d);
+    for(let q=0;q<3;q++)hit(t0+(d+q*step/3)/1000,.3+k*.04,600+k*70);
+    delay+=step;step=Math.max(minStep,step*.86)}
+  return delay}
+function say(txt,at){setTimeout(()=>{const s=$("say");s.textContent=txt;s.classList.remove("on");void s.offsetWidth;s.classList.add("on")},at)}
+function confetti(){let h="";for(let i=0;i<60;i++){const a=Math.random()*Math.PI*2,r=160+Math.random()*300;h+=`<i class="cf" style="background:${cols[i%6]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r-120}px;--r:${Math.random()*900}deg;animation-delay:${Math.random()*.2}s"></i>`}I.insertAdjacentHTML("beforeend",h)}
+function kokio(){const w=["메에에!!","양띠의 해!!","해 떴다!!","2027 레전드!!","전투력 9999억!!","INEVITABLE!!","미쳤다!!","1000% 해!!"];w.forEach((x,i)=>setTimeout(()=>{I.insertAdjacentHTML("beforeend",`<div class="ko" style="left:${5+Math.random()*50}%;top:${15+Math.random()*55}%;--r:${(Math.random()-.5)*30}deg">${x}</div>`)},i*180))}
+function slops(){["namsan","free","jjim","squad","sauna"].forEach((n,i)=>setTimeout(()=>{I.insertAdjacentHTML("beforeend",`<img class="fl" src="img/${n}.jpg" alt="" style="--x:${(i%2?1:-1)*(30+Math.random()*25)}vw;--r:${(Math.random()-.5)*60}deg">`)},i*220))}
+let off=false;
+function closeIntro(){if(I.classList.contains("gone"))return;window.scrollTo(0,0);setTimeout(spam,1400);I.classList.add("gone");setTimeout(()=>{I.style.display="none"},600)}
+function play(){
+  muteAll=false;I.style.display="flex";I.className="started";orb.className="orb";I.querySelectorAll(".cf,.ko,.fl").forEach(c=>c.remove());$("say").className="say";
+  if(reduce){drum.textContent="2027 첫 해 강탈 작전!";setTimeout(closeIntro,900);return}
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){ac=null}
+  drum.innerHTML="";say("동쪽 하늘이 수상하다...",0);
+  /* round 1: 둥둥 */
+  const t=roll(10,300,140,false,"둥");
+  setTimeout(()=>say("더 크게!!!",0),t);
+  /* round 2: full chaos */
+  setTimeout(()=>{drum.innerHTML="";I.classList.add("quake","strobe");
+    const r2=roll(24,160,50,true,"둥");
+    setTimeout(()=>say("해야 해야 나와라",0),r2*.3);
+    setTimeout(()=>say("뜬다 뜬다 뜬다",0),r2*.65);
+    setTimeout(()=>{I.classList.remove("quake","strobe");I.classList.add("boom");orb.className="orb sun";drum.innerHTML='<span style="--c:#fff;--s:1.6em">해!!!!!!</span>';confetti();confetti();kokio();slops();boom(T());crash(T());crow(T()+.4);say("레전드 양띠의 해 개막",0)},r2+150);
+    setTimeout(()=>{drum.innerHTML='<span style="--c:#fff">2027</span>&nbsp;<span style="--c:#0b1030">레전드</span>'},r2+1500);
+    setTimeout(closeIntro,r2+3700);
+  },t+500);
+}
+let armed=false;const g0=$("go");
+$("skip").addEventListener("click",()=>{muteAll=true;I.classList.remove("quake","strobe");closeIntro()});
+g0.addEventListener("click",()=>{
+  if(!armed&&!reduce){armed=true;g0.textContent="진짜 깨운다? 한 번 더";g0.classList.add("nag");
+    try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){ac=null}
+    for(let i=0;i<6;i++)tone(T()+i*.12,"square",880,880,.06,.08);return}
+  g0.classList.remove("nag");play()});
+$("replay").addEventListener("click",()=>{I.classList.remove("gone");I.className="";I.style.opacity="";idle();play()});
+
+/* ---------- countdown ---------- */
+const SUN=new Date("2027-01-01T07:47:00+09:00").getTime();
+const pad=n=>String(n).padStart(2,"0");
+function cd(){const d=SUN-Date.now();
+  if(d<=0){["cdD","cdH","cdM","cdS"].forEach(i=>$(i).textContent="0");$("cdl").textContent=d>-36e5?"해 떴다!!! 지금 소원 발사해":"2027 첫 해 강탈 성공";return}
+  $("cdD").textContent=Math.floor(d/864e5);$("cdH").textContent=pad(Math.floor(d/36e5)%24);$("cdM").textContent=pad(Math.floor(d/6e4)%60);$("cdS").textContent=pad(Math.floor(d/1e3)%60)}
+cd();setInterval(cd,1000);
+
+/* ---------- timeline ---------- */
+const plan=[
+ ["06:15","명동역 3번 출구 집결","4호선. 지각자는 스파렉스 비용 독박"],
+ ["06:25","북측순환로 → 북측숲길 진입","954계단 데크길 정상 직행"],
+ ["06:45","팔각광장 도착, 동쪽 명당 확보","남산타워 오른편 장충동 방향. 핫팩 개봉"],
+ ["07:20","하늘 붉어지기 시작","여기서부터 사진 타임"],
+ ["07:47","2027 첫 해 등장","남산 팔각광장 일출. 소원 발사!","star"],
+ ["08:05","하산 · 북측순환로 → 국립극장","완만한 둘레길로 35~40분"],
+ ["08:45","장충단로 따라 동대문으로","장충단공원 지나 쭉 직진"],
+ ["09:10","스파렉스 굿모닝시티점 입장","원기회복탕 · 한증막 · 푸드코트 해장"],
+ ["11:30","개운하게 해산","새해 첫날 완전 정복"]]
+const tags=["HOT","필참","NEW","954계단","★대박★","무/료","VIP","1+1","SOLD OUT"];
+const at=s=>new Date(`2027-01-01T${s}:00+09:00`).getTime();
+function render(){const t=Date.now();let k=-1;plan.forEach((s,i)=>{if(at(s[0])<=t)k=i});
+  $("tl").innerHTML=plan.map((s,i)=>`<li class="${i===k?"cur":i<k?"done":""} ${s[3]||""}"><span class="t">${s[0]}</span><div><h3>${s[1]}<span class="tag ${["","y","g"][i%3]}">${tags[i]}</span></h3><p>${s[2]}</p></div></li>`).join("");
+  const n=$("nowtxt");
+  if(t<at(plan[0][0])){const dd=Math.ceil((at(plan[0][0])-t)/864e5);n.textContent=dd>1?`출동까지 D-${dd-1} · 12/31에 일찍 자기`:"내일 새벽 출동! 알람 3개 맞추기"}
+  else if(t>at("12:00")+0&&k===plan.length-1&&t-at(plan[k][0])>4*36e5){n.textContent="작전 완료! 2027도 잘 부탁해"}
+  else{const s=plan[k],nx=plan[k+1];n.textContent=`지금: ${s[1]}${nx?` · 다음 ${nx[0]} ${nx[1]}`:""}`}}
+render();setInterval(render,30000);
+
+/* ---------- gauge ---------- */
+const st=[["인간 아이스크림","팔각광장에서 1시간 대기한 손가락 상태"],["감각 돌아오는 중","하산하면서 발가락 존재 확인"],["샤워기 앞 영접","뜨거운 물 첫 방울에 비명"],["열탕 입수","으어어어어 소리 자동 재생"],["반신욕 명상 모드","2027 계획이 갑자기 다 될 것 같음"],["완전 해동 인간","바나나우유 마실 자격 획득"]];
+function g(){const v=+$("gs").value;$("gtxt").textContent=st[v][0];$("gsub").textContent=st[v][1]}
+$("gs").addEventListener("input",g);g();
+
+/* ---------- sauna ---------- */
+$("aw").innerHTML=["양띠 대표 레전드상","붉은 양 기운 최다 흡수상","최초 기상상","알람 1번 기상상","첫차 탑승상","지각 0초상","헤드랜턴 최강상","954계단 무호흡 돌파상","팔각광장 명당상","해 첫목격상","일출 셀카 장인상","소원 최다 발사상","절대 안 졸음상","핫팩 최다 보유상","냉탕 3초상","열탕 장기 체류상","으어어 최대 데시벨상","바나나우유 원샷상","2039년까지 우정 보장상","메에에 최대 데시벨상"].map((t,i)=>`<div style="--i:${i}">${t}<br>AWARD</div>`).join("");
+/* ---------- chaos ---------- */
+$("coins").innerHTML=Array.from({length:reduce?0:16},(_,i)=>`<i style="left:${Math.random()*96}%;animation-duration:${5+Math.random()*7}s;animation-delay:${-Math.random()*10}s">${["$","₩","★","$$","무료"][i%5]}</i>`).join("");
+const bw=["메에에","양띠!!","$$","무/료","꼬끼오","★당첨★","해!!","1000%","레전드","대박","으어어","9999억"];
+addEventListener("pointerdown",e=>{if(e.target.closest("input,button,a,.pop"))return;for(let j=0;j<3;j++){const d=document.createElement("div");d.className="burst";d.textContent=bw[Math.random()*bw.length|0];d.style.left=e.clientX+"px";d.style.top=e.clientY+"px";d.style.setProperty("--x",(Math.random()-.5)*160+"px");d.style.setProperty("--r",(Math.random()-.5)*40+"deg");d.style.animationDelay=j*.08+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),1200)}
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();tone(T(),"square",500+Math.random()*700,1500,.08,.06)}catch(er){}});
+const tt=[["선글라스 상어","님이 방금 <b>소원 발사</b>"],["03년생 근육 양","님이 <b>본띠해 버프</b> 획득"],["왕관 고양이","님이 06:15 <b>알람 5개</b> 설정"],["익명의 원정대원","님이 <b>핫팩 3개</b> 장착"],["프로 늦잠러","님이 이 페이지를 <b>보고 떨고 있음</b>"],["바나나우유 장인","님이 <b>원샷 예약</b> 완료"],["팔각정 지박령","님이 <b>명당 선점</b> 시도 중"]];
+let ti=0;
+setInterval(()=>{if(document.hidden||document.querySelector(".pop"))return;const o=document.querySelector(".toast");if(o)o.remove();const d=document.createElement("div");d.className="toast";const x=tt[ti++%tt.length];d.innerHTML=`[실시간] ${x[0]}${x[1]}`;document.body.appendChild(d);setTimeout(()=>d.remove(),3500)},5500);
+/* ---------- spam popups ---------- */
+const pops=[["⚠ 축하합니다 ⚠","귀하는 2027년 첫해 1개에<br>당첨되셨습니다!!","수령 장소: 남산 팔각광장 · 수령 시각: 07:47","지금 바로 수령하기","#plan"],["$$ 긴급 알림 $$","열탕 무/료 체험권<br>잔여 0장... 아니 무제한","※ 주간 대인 14,000원 · 찜질복 포함","해동 신청하기","#sauna"]];
+let pi=0;
+function spam(){if(pi>=pops.length||document.querySelector(".pop"))return;const p=pops[pi++];
+  const d=document.createElement("div");d.className="pop";d.setAttribute("role","dialog");d.style.setProperty("--r",(pi%2?-2:3)+"deg");
+  d.innerHTML=`<div class="ph"><span>새해알림.exe</span><button aria-label="닫기">X</button></div><div class="pb"><b>${p[0]}</b><p>${p[1]}</p><p class="small" style="color:#555">${p[2]}</p><button class="go2">${p[3]}</button></div>`;
+  document.body.appendChild(d);try{ac&&tone(T(),"square",660,990,.15,.1)}catch(e){}
+  d.querySelector(".ph button").onclick=()=>d.remove();
+  d.querySelector(".go2").onclick=()=>{d.remove();document.querySelector(p[4]).scrollIntoView({behavior:reduce?"auto":"smooth"})}}
+let spammed=false;
+addEventListener("scroll",()=>{if(!spammed&&pi===1&&$("sauna").getBoundingClientRect().top<innerHeight*.6){spammed=true;spam()}},{passive:true});
+/* ---------- wishes ---------- */
+let wc=0;const ws=$("wsun");
+$("wf").addEventListener("submit",e=>{e.preventDefault();const v=$("wi").value.trim();if(!v)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(er){ac=null}
+  const f=document.createElement("div");f.className="fly";f.textContent=v;$("wf").parentNode.appendChild(f);
+  tone(T(),"sine",300,1400,.9,.2);
+  setTimeout(()=>{f.remove();wc++;ws.style.transform=`scale(${Math.min(1+wc*.12,2.4)})`;boom(T());$("wc").textContent=`발사된 소원 ${wc}개 · 해가 ${Math.round(Math.min(1+wc*.12,2.4)*100)}% 커짐`},1300);
+  $("wi").value=""});
+}
+</script>
+</body>
+</html>
