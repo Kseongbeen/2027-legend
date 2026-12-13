@@ -498,12 +498,35 @@ ol.tl{list-style:none;margin:8px 0 0;padding:0}
 .wform button:active{transform:translateY(3px);box-shadow:0 2px 0 #c48a08}
 .fly{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);background:#fff1e2;color:#16163a;font-weight:700;border-radius:12px;padding:6px 12px;max-width:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:fly 1.3s cubic-bezier(.5,0,.8,.4) forwards;z-index:2}
 @keyframes fly{70%{opacity:1}100%{bottom:280px;opacity:0;transform:translateX(-50%) scale(.2) rotate(540deg)}}
-#wc{text-align:center;margin:12px 0 0;font-weight:700}
+#wc{text-align:center;margin:8px 0 0;font-weight:700}
+.gauge2{height:14px;border-radius:7px;background:#000;border:2px solid #ff0;margin-top:12px;overflow:hidden}
+.gauge2 i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#ff0 0 10px,#f00 10px 20px);transition:width .3s}
+.wsun{transition:transform .35s cubic-bezier(.2,1.6,.4,1),filter .3s!important}
+.wsun.l1{animation:sh1 .3s infinite}.wsun.l2{animation:sh1 .15s infinite;filter:saturate(1.4) hue-rotate(-10deg)}.wsun.l3{animation:sh2 .08s infinite;filter:saturate(2) hue-rotate(-25deg) brightness(1.1)}.wsun.l4{animation:sh2 .04s infinite;filter:saturate(3) hue-rotate(-40deg) brightness(1.3);box-shadow:0 0 80px 40px rgba(255,40,0,.8)!important}
+@keyframes sh1{0%,100%{margin-left:-45px}50%{margin-left:-49px}}
+@keyframes sh2{0%,100%{margin-left:-45px;margin-top:0}25%{margin-left:-53px;margin-top:3px}75%{margin-left:-37px;margin-top:-3px}}
+.wsun.pop{animation:none;transform:scale(4)!important;filter:brightness(3) saturate(0);transition:transform .25s ease-in,filter .25s}
+.wsun.gone{transform:scale(0)!important;transition:none}
+.wsun::after{content:attr(data-t);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:22px "Black Han Sans";color:#7a0000}
+.boomL{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}
+.boomL .fla{position:absolute;inset:0;animation:bfl .9s ease-out forwards}
+@keyframes bfl{0%{background:#fff}20%{background:#ff0}45%{background:rgba(255,0,0,.8)}100%{background:transparent}}
+.boomL .kw{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font:clamp(80px,30vw,220px)/1 "Black Han Sans";color:#ff0;-webkit-text-stroke:5px #000;text-shadow:10px 10px 0 #d00;white-space:nowrap;animation:kw 2.2s ease-out forwards}
+@keyframes kw{0%{transform:translate(-50%,-50%) scale(.1) rotate(-30deg)}15%{transform:translate(-50%,-50%) scale(1.4) rotate(8deg)}25%{transform:translate(-50%,-50%) scale(1) rotate(-4deg)}30%,70%{transform:translate(-50%,-50%) scale(1.05) rotate(-2deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.2) rotate(0)}}
+.boomL .ws{position:absolute;left:50%;top:45%;font:clamp(26px,9vw,56px)/1.1 "Black Han Sans";color:#fff;-webkit-text-stroke:2px #d00;text-shadow:4px 4px 0 #000;white-space:nowrap;animation:wsx 2.4s cubic-bezier(.1,.9,.3,1) forwards}
+@keyframes wsx{0%{transform:translate(-50%,-50%) scale(.2) rotate(0)}35%{transform:translate(calc(-50% + var(--x)*.6),calc(-50% + var(--y)*.6)) scale(1.4) rotate(var(--r))}75%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.1) rotate(calc(var(--r)*2))}}
+.boomL .sh{position:absolute;left:50%;top:45%;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(#fff,#ffb000 40%,#ff2a00);animation:shd 1.2s ease-out forwards}
+@keyframes shd{to{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
+.boomL .wv{position:absolute;left:50%;top:45%;width:60px;height:60px;margin:-30px;border-radius:50%;border:10px solid #fff;animation:wv .8s ease-out forwards}
+@keyframes wv{to{opacity:0;transform:scale(25)}}
+.boomL .rep{position:absolute;left:0;right:0;bottom:16%;text-align:center;font:clamp(20px,6vw,30px) "Black Han Sans";color:#fff;background:#d00;padding:10px;border-block:4px solid #ff0;animation:rp 2.6s ease-out forwards}
+@keyframes rp{0%,20%{opacity:0;transform:scaleY(0)}30%{opacity:1;transform:scaleY(1.3)}35%,85%{opacity:1;transform:none}100%{opacity:0}}
+main.qq{animation:quake .05s 20}
 </style>
 <a class="ad" href="#wish">★당첨★ 소원 발사 무제한 이용권<small>단, 실제 이루어짐은 본인 노력 필요</small></a>
 <section class="band" id="wish">
   <h2>소원 발사기</h2>
-  <p class="lead">해 뜨는 순간 다같이 여기서 쏘기. 많이 쏠수록 해가 커짐.</p>
+  <p class="lead">소원 쏘면 해가 부풀어 오름. 5개 꽉 차면 해가 <b style="color:#ff0">터지면서 소원이 우주로 강제 배송</b>됨. 빈칸으로 쏘면 랜덤 소원 자동 장전.</p>
   <div class="wish">
     <div class="wsun" id="wsun"></div>
     <form class="wform" id="wf">
@@ -511,7 +534,8 @@ ol.tl{list-style:none;margin:8px 0 0;padding:0}
       <input id="wi" maxlength="40" placeholder="예: 올해는 늦잠 안 자기" autocomplete="off">
       <button type="submit">해한테 발사</button>
     </form>
-    <p id="wc">아직 발사된 소원 0개</p>
+    <div class="gauge2"><i id="wbar"></i></div>
+    <p id="wc">해 압력 0 / 5 · 아직 멀쩡함</p>
   </div>
 </section>
 
@@ -670,13 +694,33 @@ function spam(){if(pi>=pops.length||document.querySelector(".pop"))return;const 
 let spammed=false;
 addEventListener("scroll",()=>{if(!spammed&&pi===1&&$("sauna").getBoundingClientRect().top<innerHeight*.6){spammed=true;spam()}},{passive:true});
 /* ---------- wishes ---------- */
-let wc=0;const ws=$("wsun");
-$("wf").addEventListener("submit",e=>{e.preventDefault();const v=$("wi").value.trim();if(!v)return;
-  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(er){ac=null}
+const EXP=5,rnd=["로또 1등","학점 4.5","갓생 성공","통장 잔고 두 배","연애 성공","늦잠 영원히 금지","조기졸업 확정","대학원 합격","올해 살 10kg 빼기","부모님 건강","SIUUU 착지 성공","치킨 무한리필"];
+let wc=0,batch=[],booming=false;const ws=$("wsun");
+function setSun(){const lv=Math.min(batch.length,4);ws.className="wsun"+(lv?" l"+lv:"");ws.style.transform=`scale(${1+batch.length*.38})`;ws.dataset.t=["","!","!!","!!!","곧 터짐"][lv];
+  $("wbar").style.width=batch.length/EXP*100+"%";
+  $("wc").textContent=["해 압력 0 / 5 · 아직 멀쩡함","해 압력 1 / 5 · 살짝 부음","해 압력 2 / 5 · 슬슬 뜨거움","해 압력 3 / 5 · 위험!! 떨림 감지","해 압력 4 / 5 · 터지기 직전!!! 한 발 남음"][batch.length]+(wc?` · 누적 ${wc}개`:"")}
+function explode(){booming=true;ws.className="wsun pop";
+  setTimeout(()=>{ws.className="wsun gone";
+    const L=document.createElement("div");L.className="boomL";
+    let h='<div class="fla"></div><div class="wv"></div><div class="wv" style="animation-delay:.15s"></div>';
+    h+=`<div class="kw">${["펑!!!!","콰광!!!","쾅!!!!"][Math.random()*3|0]}</div>`;
+    for(let i=0;i<26;i++){const a=Math.random()*Math.PI*2,r=150+Math.random()*450;h+=`<i class="sh" style="--s:${10+Math.random()*34}px;--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;margin:-${20}px"></i>`}
+    batch.forEach((w,i)=>{const a=(i/batch.length)*Math.PI*2+Math.random()*.6,r=Math.min(innerWidth,innerHeight)*.42;h+=`<div class="ws" style="--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;--r:${(Math.random()-.5)*40}deg;animation-delay:${.15+i*.12}s">${w.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";")}!!</div>`});
+    h+=`<div class="rep">소원 ${batch.length}개 우주로 강제 배송 완료 · 반품 불가</div>`;
+    L.innerHTML=h;document.body.appendChild(L);
+    const mn=document.querySelector("main");mn.classList.remove("qq");void mn.offsetWidth;mn.classList.add("qq");
+    boom(T());crash(T());boom(T()+.12);tone(T(),"sawtooth",120,30,1.4,.4);for(let i=0;i<6;i++)hit(T()+.1+i*.09,1,200+i*300);
+    try{navigator.vibrate&&navigator.vibrate([200,80,300])}catch(e){}
+    batch=[];$("wbar").style.width="0";$("wc").textContent=`해 폭파 완료!! 새 해 재장전 중... · 누적 ${wc}개`;
+    setTimeout(()=>{L.remove();document.querySelector("main").classList.remove("qq")},2800);
+    setTimeout(()=>{ws.className="wsun";ws.style.transform="scale(1)";booming=false;setSun()},2700);
+  },320)}
+$("wf").addEventListener("submit",e=>{e.preventDefault();if(booming)return;let v=$("wi").value.trim();if(!v)v=rnd[Math.random()*rnd.length|0];
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();muteAll=false}catch(er){ac=null}
   const f=document.createElement("div");f.className="fly";f.textContent=v;$("wf").parentNode.appendChild(f);
-  tone(T(),"sine",300,1400,.9,.2);
-  setTimeout(()=>{f.remove();wc++;ws.style.transform=`scale(${Math.min(1+wc*.12,2.4)})`;boom(T());$("wc").textContent=`발사된 소원 ${wc}개 · 해가 ${Math.round(Math.min(1+wc*.12,2.4)*100)}% 커짐`},1300);
-  $("wi").value=""});
+  tone(T(),"sine",300,1400,.9,.2);$("wi").value="";
+  setTimeout(()=>{f.remove();if(booming)return;wc++;batch.push(v);boom(T());setSun();if(batch.length>=EXP)explode()},1300)});
+setSun();
 }
 </script>
 </body>
