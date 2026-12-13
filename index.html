@@ -315,6 +315,24 @@ ol.tl{list-style:none;margin:8px 0 0;padding:0}
     <p class="rb" style="font:clamp(20px,6vw,28px) 'Black Han Sans';margin-top:12px">메에에에에에ㅔ에에!!!</p>
   </div>
 </section>
+<style>
+.siu{background:radial-gradient(circle at 50% 40%,#ffd23d,#ff4d2e 40%,#1a0838 75%);padding:26px 0 30px;text-align:center;overflow:hidden;position:relative}
+.siu .w{font:clamp(64px,22vw,140px)/1 "Black Han Sans";color:#fff;-webkit-text-stroke:3px #000;text-shadow:6px 6px 0 #000,0 0 40px #fff;display:inline-block;animation:siu 1.6s cubic-bezier(.3,1.6,.5,1) infinite}
+@keyframes siu{0%{transform:translateY(0) rotate(0) scale(1)}30%{transform:translateY(-40px) rotate(-180deg) scale(1.1)}55%{transform:translateY(0) rotate(-360deg) scale(1.25,.8)}70%,100%{transform:translateY(0) rotate(-360deg) scale(1)}}
+.siu img{width:min(100%,420px);border-radius:20px;border:4px solid #fff;box-shadow:0 0 0 4px #000,0 0 60px #ffd23d;margin-top:10px}
+.siu button{margin-top:14px;min-height:56px;padding:0 28px;border:0;border-radius:999px;background:#fff;color:#d00;font:24px "Black Han Sans";box-shadow:0 6px 0 #000}
+.siu button:active{transform:translateY(4px);box-shadow:0 2px 0 #000}
+.siuf{position:fixed;left:50%;top:50%;z-index:80;pointer-events:none;font:clamp(70px,26vw,180px)/1 "Black Han Sans";color:#fff;-webkit-text-stroke:4px #d00;animation:siuf 1.2s ease-out forwards}
+@keyframes siuf{0%{transform:translate(-50%,40%) scale(.2) rotate(0)}40%{transform:translate(-50%,-90%) scale(1.2) rotate(-360deg)}60%{transform:translate(-50%,-50%) scale(1.4,.8) rotate(-360deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(1) rotate(-360deg)}}
+</style>
+<section class="siu" aria-label="SIUUU">
+  <div class="wrap">
+    <div class="w">SIUUU</div>
+    <p style="margin:6px 0 0;font:clamp(18px,5vw,24px) 'Black Han Sans';color:#fff">해 뜨는 순간 다같이 점프 · 반바퀴 · 착지</p>
+    <img src="img/siu.jpg" alt="일출을 등지고 점프 후 착지하며 세리머니하는 근육 양 포스터">
+    <div><button id="siuBtn">SIUUU 발사</button></div>
+  </div>
+</section>
 <section class="wall" aria-label="2027 레전드 포스터 모음">
   <div class="wrap">
     <h2>★ 2027 레전드 갤러리 ★</h2>
@@ -520,8 +538,8 @@ function roll(n,start,minStep,big,word){let delay=0,step=start;const t0=T();
   return delay}
 function say(txt,at){setTimeout(()=>{const s=$("say");s.textContent=txt;s.classList.remove("on");void s.offsetWidth;s.classList.add("on")},at)}
 function confetti(){let h="";for(let i=0;i<60;i++){const a=Math.random()*Math.PI*2,r=160+Math.random()*300;h+=`<i class="cf" style="background:${cols[i%6]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r-120}px;--r:${Math.random()*900}deg;animation-delay:${Math.random()*.2}s"></i>`}I.insertAdjacentHTML("beforeend",h)}
-function kokio(){const w=["메에에!!","양띠의 해!!","해 떴다!!","2027 레전드!!","전투력 9999억!!","INEVITABLE!!","미쳤다!!","1000% 해!!"];w.forEach((x,i)=>setTimeout(()=>{I.insertAdjacentHTML("beforeend",`<div class="ko" style="left:${5+Math.random()*50}%;top:${15+Math.random()*55}%;--r:${(Math.random()-.5)*30}deg">${x}</div>`)},i*180))}
-function slops(){["namsan","free","jjim","squad","sauna"].forEach((n,i)=>setTimeout(()=>{I.insertAdjacentHTML("beforeend",`<img class="fl" src="img/${n}.jpg" alt="" style="--x:${(i%2?1:-1)*(30+Math.random()*25)}vw;--r:${(Math.random()-.5)*60}deg">`)},i*220))}
+function kokio(){const w=["SIUUU!!","메에에!!","양띠의 해!!","해 떴다!!","2027 레전드!!","전투력 9999억!!","INEVITABLE!!","미쳤다!!","1000% 해!!"];w.forEach((x,i)=>setTimeout(()=>{I.insertAdjacentHTML("beforeend",`<div class="ko" style="left:${5+Math.random()*50}%;top:${15+Math.random()*55}%;--r:${(Math.random()-.5)*30}deg">${x}</div>`)},i*180))}
+function slops(){["namsan","siu","free","jjim","squad"].forEach((n,i)=>setTimeout(()=>{I.insertAdjacentHTML("beforeend",`<img class="fl" src="img/${n}.jpg" alt="" style="--x:${(i%2?1:-1)*(30+Math.random()*25)}vw;--r:${(Math.random()-.5)*60}deg">`)},i*220))}
 let off=false;
 function closeIntro(){if(I.classList.contains("gone"))return;window.scrollTo(0,0);setTimeout(spam,1400);I.classList.add("gone");setTimeout(()=>{I.style.display="none"},600)}
 function play(){
@@ -586,15 +604,17 @@ function g(){const v=+$("gs").value;$("gtxt").textContent=st[v][0];$("gsub").tex
 $("gs").addEventListener("input",g);g();
 
 /* ---------- sauna ---------- */
-$("aw").innerHTML=["양띠 대표 레전드상","붉은 양 기운 최다 흡수상","최초 기상상","알람 1번 기상상","첫차 탑승상","지각 0초상","헤드랜턴 최강상","954계단 무호흡 돌파상","팔각광장 명당상","해 첫목격상","일출 셀카 장인상","소원 최다 발사상","절대 안 졸음상","핫팩 최다 보유상","냉탕 3초상","열탕 장기 체류상","으어어 최대 데시벨상","바나나우유 원샷상","2039년까지 우정 보장상","메에에 최대 데시벨상"].map((t,i)=>`<div style="--i:${i}">${t}<br>AWARD</div>`).join("");
+$("aw").innerHTML=["양띠 대표 레전드상","붉은 양 기운 최다 흡수상","최초 기상상","알람 1번 기상상","첫차 탑승상","지각 0초상","헤드랜턴 최강상","954계단 무호흡 돌파상","팔각광장 명당상","해 첫목격상","일출 셀카 장인상","소원 최다 발사상","절대 안 졸음상","핫팩 최다 보유상","냉탕 3초상","열탕 장기 체류상","으어어 최대 데시벨상","바나나우유 원샷상","2039년까지 우정 보장상","메에에 최대 데시벨상","SIUUU 착지 10점상","푸드코트 해장 1등상","한증막 최장 생존상","새해 첫 때 장인상"].map((t,i)=>`<div style="--i:${i}">${t}<br>AWARD</div>`).join("");
 /* ---------- chaos ---------- */
 $("coins").innerHTML=Array.from({length:reduce?0:16},(_,i)=>`<i style="left:${Math.random()*96}%;animation-duration:${5+Math.random()*7}s;animation-delay:${-Math.random()*10}s">${["$","₩","★","$$","무료"][i%5]}</i>`).join("");
-const bw=["메에에","양띠!!","$$","무/료","꼬끼오","★당첨★","해!!","1000%","레전드","대박","으어어","9999억"];
+const bw=["SIUUU","메에에","양띠!!","$$","무/료","꼬끼오","★당첨★","해!!","1000%","레전드","대박","으어어","9999억"];
 addEventListener("pointerdown",e=>{if(e.target.closest("input,button,a,.pop"))return;for(let j=0;j<3;j++){const d=document.createElement("div");d.className="burst";d.textContent=bw[Math.random()*bw.length|0];d.style.left=e.clientX+"px";d.style.top=e.clientY+"px";d.style.setProperty("--x",(Math.random()-.5)*160+"px");d.style.setProperty("--r",(Math.random()-.5)*40+"deg");d.style.animationDelay=j*.08+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),1200)}
   try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();tone(T(),"square",500+Math.random()*700,1500,.08,.06)}catch(er){}});
 const tt=[["선글라스 상어","님이 방금 <b>소원 발사</b>"],["03년생 근육 양","님이 <b>본띠해 버프</b> 획득"],["왕관 고양이","님이 06:15 <b>알람 5개</b> 설정"],["익명의 원정대원","님이 <b>핫팩 3개</b> 장착"],["프로 늦잠러","님이 이 페이지를 <b>보고 떨고 있음</b>"],["바나나우유 장인","님이 <b>원샷 예약</b> 완료"],["팔각정 지박령","님이 <b>명당 선점</b> 시도 중"]];
 let ti=0;
 setInterval(()=>{if(document.hidden||document.querySelector(".pop"))return;const o=document.querySelector(".toast");if(o)o.remove();const d=document.createElement("div");d.className="toast";const x=tt[ti++%tt.length];d.innerHTML=`[실시간] ${x[0]}${x[1]}`;document.body.appendChild(d);setTimeout(()=>d.remove(),3500)},5500);
+$("siuBtn").addEventListener("click",()=>{const d=document.createElement("div");d.className="siuf";d.textContent="SIUUU";document.body.appendChild(d);setTimeout(()=>d.remove(),1300);
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();muteAll=false;tone(T(),"sawtooth",220,880,.25,.15);tone(T()+.3,"sawtooth",880,1320,.9,.12);boom(T()+.5)}catch(e){}});
 /* ---------- spam popups ---------- */
 const pops=[["⚠ 축하합니다 ⚠","귀하는 2027년 첫해 1개에<br>당첨되셨습니다!!","수령 장소: 남산 팔각광장 · 수령 시각: 07:47","지금 바로 수령하기","#plan"],["$$ 긴급 알림 $$","열탕 무/료 체험권<br>잔여 0장... 아니 무제한","※ 주간 대인 14,000원 · 찜질복 포함","해동 신청하기","#sauna"]];
 let pi=0;
